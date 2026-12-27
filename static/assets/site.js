@@ -92,6 +92,16 @@
     window.addEventListener("resize", onScroll);
   }
 
+  /* ------------------------------------------------------ masthead shrink */
+  var mast = document.querySelector(".masthead");
+  if (mast) {
+    var setMast = function () {
+      mast.classList.toggle("is-scrolled", window.scrollY > 10);
+    };
+    setMast();
+    window.addEventListener("scroll", setMast, { passive: true });
+  }
+
   /* ----------------------------------------------------------- scroll reveal */
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduced && "IntersectionObserver" in window) {

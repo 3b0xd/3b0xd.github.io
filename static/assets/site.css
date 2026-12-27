@@ -2167,6 +2167,538 @@ body .rv.is-in {
   }
 }
 
+/* ------------------------------------------------------------------ design v2
+   Complete visual pass over v1, same content and grid discipline: a numbered
+   masthead that shrinks on scroll, a poster-scale hero, shelf-coloured tags
+   (--shelf on .tag / .tgroup), panelled tag index, pill buttons with flat
+   offset shadows, numbered prose headings, drop caps, sweep underlines and
+   cross-document view transitions. Everything hand-written; the only motion
+   that loops lives under reduced-motion: no-preference. */
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sheet: 1200px;
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes vt-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.72);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: vt-out 0.28s var(--ease) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.38s var(--ease) both;
+  }
+  .dot--open {
+    animation: dot-pulse 2.2s var(--ease) infinite;
+  }
+}
+
+/* masthead — numbered nav, shrinks once scrolled */
+.masthead {
+  border-top: 3px solid var(--heavy);
+  border-bottom: 1px solid var(--rule-2);
+}
+.masthead.is-scrolled {
+  box-shadow: 0 1px 0 var(--rule-2);
+}
+.masthead__in {
+  min-height: 68px;
+  transition: min-height 0.3s var(--ease);
+}
+.masthead.is-scrolled .masthead__in {
+  min-height: 50px;
+}
+.brand__name {
+  font-size: 1.32rem;
+}
+.brand__sub {
+  color: var(--accent-ink);
+}
+.nav {
+  counter-reset: navitem;
+}
+.nav a {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+.nav a::before {
+  counter-increment: navitem;
+  content: counter(navitem, decimal-leading-zero);
+  margin-right: 0.45em;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  font-weight: 400;
+  color: var(--accent);
+  vertical-align: super;
+}
+
+/* hero — poster scale, ruled signal line */
+.hero {
+  padding-top: clamp(3rem, 7vw, 6rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+.hero .kicker {
+  color: var(--accent-ink);
+}
+.hero .kicker::before {
+  width: 2.6rem;
+  height: 2px;
+}
+.hero__lede {
+  max-width: 24ch;
+  font-size: clamp(2.1rem, 1.35rem + 3.1vw, 3.55rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+.hero__sub {
+  font-size: 1.08rem;
+}
+.hero__signal {
+  max-width: 36rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* record strip — accent rule sweeps each cell on hover */
+.record-strip__head {
+  border-top: 3px solid var(--heavy);
+  padding-top: 0.8rem;
+}
+.record-strip__grid > div {
+  position: relative;
+  padding-top: 0.8rem;
+}
+.record-strip__grid > div::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.record-strip__grid > div:hover::after {
+  transform: scaleX(1);
+}
+.record-strip__grid dt {
+  transition: color 0.2s var(--ease);
+}
+.record-strip__grid > div:hover dt {
+  color: var(--accent-ink);
+}
+
+/* contents index — big titles, wash on hover, arrow slides in */
+.contents__head {
+  border-top: 3px solid var(--heavy);
+  padding-top: 0.8rem;
+}
+.trow {
+  margin-inline: -0.6rem;
+  padding: 1.9rem 0.6rem;
+  transition: transform 0.25s var(--ease), color 0.2s var(--ease),
+    background-color 0.25s var(--ease);
+}
+.trow:hover {
+  background: var(--sink);
+}
+.trow__num {
+  font-size: 0.85rem;
+}
+.trow__title {
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2rem);
+  letter-spacing: -0.04em;
+}
+.trow__title::after {
+  content: " →";
+  display: inline-block;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+}
+.trow:hover .trow__title::after,
+.trow:focus-visible .trow__title::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+.trow__count {
+  border: 1px solid var(--rule-2);
+  padding: 0.18rem 0.55rem;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.trow:hover .trow__count {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.trow__desc {
+  font-size: 1rem;
+}
+
+/* page heads */
+.page-title {
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem);
+  letter-spacing: -0.04em;
+}
+.page-head .kicker {
+  color: var(--accent-ink);
+}
+
+/* tags — shelf-coloured pills everywhere (--shelf per group) */
+.tag {
+  --shelf: var(--other);
+  border: 1px solid var(--rule-2);
+  padding: 0.3rem 0.6rem 0.26rem;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.tag[data-group="offense"] {
+  --shelf: var(--offense);
+}
+.tag[data-group="defense"] {
+  --shelf: var(--defense);
+}
+.tag[data-group="field"] {
+  --shelf: var(--field);
+}
+.tag::before {
+  background: var(--shelf);
+}
+.tag:hover {
+  color: var(--paper);
+  background: var(--shelf);
+  border-color: var(--shelf);
+  transform: translateY(-2px);
+}
+.tag:hover::before {
+  background: var(--paper);
+}
+.tags {
+  gap: 0.45rem;
+}
+
+/* tag index — panelled shelves with flat offset shadow on hover */
+.tgroup {
+  --shelf: var(--other);
+  border: 1px solid var(--rule-2);
+  border-top: 3px solid var(--shelf);
+  padding: 1.1rem 1.15rem 1.3rem;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.tgroup--offense {
+  --shelf: var(--offense);
+}
+.tgroup--defense {
+  --shelf: var(--defense);
+}
+.tgroup--field {
+  --shelf: var(--field);
+}
+.tgroup:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0 var(--shelf);
+}
+.tgroup__head h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.035em;
+}
+.tgroup__head h2::before {
+  background: var(--shelf);
+}
+.tledger li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.tledger a {
+  margin-inline: -0.45rem;
+  padding: 0.75rem 0.45rem;
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.tledger a:hover {
+  background: var(--sink);
+  transform: translateX(4px);
+}
+.tledger a:hover .tname {
+  color: var(--shelf);
+  text-decoration: none;
+}
+.tledger .tcount {
+  border: 1px solid var(--rule-2);
+  padding: 0.12rem 0.5rem;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.tledger a:hover .tcount {
+  color: var(--shelf);
+  border-color: var(--shelf);
+}
+.tledger .ldots {
+  transition: border-bottom-color 0.2s var(--ease);
+}
+.tag-total {
+  display: inline-block;
+  margin-top: 1.8rem;
+  border: 1px solid var(--rule-2);
+  background: var(--sink);
+  padding: 0.5rem 0.85rem;
+}
+
+/* tag pages + lists */
+.tsub {
+  color: var(--ink);
+}
+.tsub::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  flex: none;
+}
+.erow {
+  margin-inline: -0.6rem;
+  padding: 1.45rem 0.6rem;
+  transition: background-color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+.erow:hover {
+  background: var(--sink);
+}
+.erow__num {
+  color: var(--accent-ink);
+}
+.prow {
+  margin-inline: -0.6rem;
+  padding: 1.8rem 0.6rem;
+  transition: background-color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+.prow:hover {
+  background: var(--sink);
+}
+.chip {
+  border: 1px solid var(--rule-2);
+  padding: 0.34rem 0.62rem 0.3rem;
+}
+.chip:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.chip.is-on {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.filter__status {
+  color: var(--accent-ink);
+}
+.more a,
+.backlink a {
+  display: inline-block;
+  border: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 0.55rem 0.95rem 0.5rem;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease),
+    transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.more a:hover,
+.backlink a:hover {
+  color: var(--paper);
+  background: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+/* entries + repos */
+.entry__title {
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+  letter-spacing: -0.035em;
+}
+.entry__num {
+  border: 1px solid var(--accent);
+  padding: 0.12rem 0.45rem;
+}
+.entry__body h4 {
+  color: var(--accent-ink);
+  border-top: 1.5px solid var(--rule-2);
+}
+.entry__repo {
+  border: 1px solid var(--ink);
+  padding: 0.5rem 0.9rem 0.45rem;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease),
+    transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.entry__repo::after {
+  color: var(--accent);
+  transition: transform 0.2s var(--ease);
+}
+.entry__repo:hover {
+  color: var(--paper);
+  background: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+.entry__repo:hover::after {
+  color: var(--paper);
+  transform: translate(2px, -2px);
+}
+.repo {
+  margin-inline: -0.6rem;
+  padding: 0.85rem 0.6rem;
+  border-top: 1px solid var(--rule-2);
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.repo:hover {
+  background: var(--sink);
+}
+.repo__name {
+  font-size: 0.95rem;
+}
+
+/* prose — numbered headings, drop cap, sweep links, offset code blocks */
+.prose {
+  counter-reset: prose-h2;
+}
+.prose h2::before {
+  counter-increment: prose-h2;
+  content: counter(prose-h2, decimal-leading-zero) "  ";
+  font-family: var(--mono);
+  font-size: 0.68em;
+  font-weight: 400;
+  color: var(--accent);
+  vertical-align: 0.32em;
+}
+.prose > p:first-of-type::first-letter {
+  float: left;
+  padding: 0.06em 0.14em 0 0;
+  font-size: 2.9em;
+  font-weight: 700;
+  line-height: 0.82;
+  color: var(--accent);
+}
+.prose a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: color 0.18s var(--ease), background-size 0.3s var(--ease);
+}
+.prose a:hover {
+  background-size: 100% 1px;
+}
+.prose pre {
+  border-left: 3px solid var(--accent);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--rule) 75%, transparent);
+}
+.prose blockquote {
+  border-left-width: 3px;
+  background: var(--sink);
+  padding: 0.6rem 1rem;
+}
+
+/* colophon — oversized signature with accent full stop */
+.colophon {
+  border-top: 3px solid var(--heavy);
+}
+.signature {
+  font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+  letter-spacing: -0.05em;
+}
+.signature::after {
+  content: ".";
+  color: var(--accent);
+}
+.colophon__mail {
+  transition: color 0.18s var(--ease), transform 0.2s var(--ease);
+}
+.colophon__mail:hover {
+  transform: translateX(4px);
+}
+
+/* v2 responsive re-assertions (this layer sits after the v1 breakpoints) */
+@media (max-width: 1000px) {
+  .repos__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rindex ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .tgroups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trow {
+    grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num title count"
+      ".   desc  desc";
+  }
+  .trow__dots {
+    display: none;
+  }
+  .masthead {
+    position: static;
+  }
+  .hero__lede {
+    max-width: 30ch;
+  }
+}
+@media (max-width: 460px) {
+  .repos__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .tgroup:hover,
+  .more a:hover,
+  .backlink a:hover,
+  .entry__repo:hover {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .trow__title::after,
+  .nav a::before,
+  .signature::after {
+    display: none;
+  }
+  .prose a {
+    background: none;
+  }
+}
+
 /* ------------------------------------------------------------------ print */
 @media print {
   :root {
