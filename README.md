@@ -1,6 +1,6 @@
-# ave-x blog — the paper-and-ink redesign
+# 3b0xd blog — the paper-and-ink redesign
 
-A rebuild of [ave-x.github.io](https://ave-x.github.io) — same words, new clothes:
+A rebuild of [3b0xd.github.io](https://3b0xd.github.io) — same words, new clothes:
 a printed journal instead of a dark dashboard. Cream stock, ink, one monospace
 face (Adwaita Mono) for everything, small-caps labels, hairline rules, one
 vermilion accent, and a night setting that keeps the same grid.
@@ -100,7 +100,7 @@ split into labelled parts, which render as the two-column ruled blocks:
     { "label": "What it taught me", "html": "<p>…</p>" }
   ],
   "tags": ["tooling", "detection"],
-  "link": { "href": "https://github.com/ave-x/your-tool", "label": "repository" }
+  "link": { "href": "https://github.com/3b0xd/your-tool", "label": "repository" }
 }
 ```
 
@@ -116,7 +116,7 @@ Counts, tag pages and the tag index are all derived — never edit them by hand.
 
 ## Deploying to GitHub Pages
 
-**Option A — Actions.** Push this folder to `github.com/ave-x/ave-x.github.io`
+**Option A — Actions.** Push this folder to `github.com/3b0xd/3b0xd.github.io`
 and set *Settings → Pages → Source: GitHub Actions*. `.github/workflows/pages.yml`
 runs `python3 build.py` on every push to `main` and publishes `site/`.
 

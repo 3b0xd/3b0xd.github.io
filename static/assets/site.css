@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ave-x — site.css
+   3b0xd — site.css
    A printed journal for someone who reads logs for fun: cream stock, ink, one
    monospace face (Adwaita Mono) for everything, small-caps labels, hairline
    rules, one vermilion accent. No framework. No gradients. No rounded cards.
@@ -2006,6 +2006,164 @@ p {
   }
   .place__handle {
     font-size: 0.72rem;
+  }
+}
+
+/* ------------------------------------------------------------------ motion
+   Hand-written motion, no libraries: a quiet entrance for the head of the
+   page, a scroll reveal for blocks below it (site.js adds .rv / .is-in;
+   without JS, or under reduced-motion / print, everything stays visible),
+   and small hover gestures. Same paper, same ink, nothing glossy. */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body,
+.masthead {
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+/* entrance — only the first screenful animates in */
+.hero .kicker,
+.hero__lede,
+.hero__sub,
+.hero__signal,
+.page-head {
+  animation: rise-in 0.6s var(--ease) both;
+}
+.hero__lede {
+  animation-delay: 0.07s;
+}
+.hero__sub {
+  animation-delay: 0.15s;
+}
+.hero__signal {
+  animation-delay: 0.23s;
+}
+.page-lede {
+  animation: rise-in 0.6s var(--ease) 0.08s both;
+}
+
+/* scroll reveal — classes are added by site.js, never present in the HTML;
+   body .rv outranks the row hover transitions below while revealing, and
+   site.js removes the classes once the reveal has finished */
+body .rv {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+body .rv.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.row-in {
+  animation: row-in 0.35s var(--ease) both;
+}
+
+/* nav underline sweep */
+.nav a {
+  position: relative;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.5px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s var(--ease);
+}
+.nav a:hover::after,
+.nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* small gestures */
+.brand__mark {
+  transition: transform 0.25s var(--ease);
+}
+.brand:hover .brand__mark {
+  transform: rotate(-4deg) scale(1.06);
+}
+.theme-btn .ico {
+  transition: transform 0.3s var(--ease);
+}
+.theme-btn:hover .ico {
+  transform: rotate(18deg);
+}
+.icon-link {
+  transition: color 0.16s var(--ease), transform 0.2s var(--ease);
+}
+.icon-link:hover {
+  transform: translateY(-2px);
+}
+.trow,
+.prow,
+.erow {
+  transition: transform 0.22s var(--ease), color 0.2s var(--ease);
+}
+.trow:hover,
+.prow:hover,
+.erow:hover {
+  transform: translateX(4px);
+}
+.trow__dots {
+  transition: border-bottom-color 0.2s var(--ease);
+}
+.trow:hover .trow__dots {
+  border-bottom-color: var(--accent);
+}
+.repo {
+  transition: transform 0.22s var(--ease);
+}
+.repo:hover {
+  transform: translateY(-2px);
+}
+.chip {
+  transition: color 0.16s var(--ease), border-color 0.16s var(--ease),
+    transform 0.18s var(--ease);
+}
+.chip:hover {
+  transform: translateY(-1px);
+}
+
+@media print {
+  .rv {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero .kicker,
+  .hero__lede,
+  .hero__sub,
+  .hero__signal,
+  .page-head,
+  .page-lede,
+  .row-in {
+    animation: none !important;
   }
 }
 

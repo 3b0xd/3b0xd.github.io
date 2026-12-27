@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ave-x blog — the whole build, one file, no dependencies.
+"""3b0xd blog — the whole build, one file, no dependencies.
 
     python3 build.py            bake content/ into site/
     python3 build.py --serve    bake, then serve http://127.0.0.1:8123
@@ -332,8 +332,8 @@ def page(
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="avex — analysis" href="/feed.xml">
-<script>try{{var t=localStorage.getItem("avex-theme");if(t==="night")document.documentElement.dataset.theme="night"}}catch(e){{}}</script>
+<link rel="alternate" type="application/rss+xml" title="3b0xd — analysis" href="/feed.xml">
+<script>try{{var t=localStorage.getItem("3b0xd-theme");if(t==="night")document.documentElement.dataset.theme="night"}}catch(e){{}}</script>
 <link rel="stylesheet" href="/assets/site.css?v={v}">
 {ld_block}
 <meta name="generator" content="hand-written html, python3 build.py">

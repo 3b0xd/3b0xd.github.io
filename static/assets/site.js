@@ -1,7 +1,8 @@
-/* ave-x — site.js
-   Four small things, no dependencies, nothing that breaks the page if it
+/* 3b0xd — site.js
+   Five small things, no dependencies, nothing that breaks the page if it
    fails: the paper/night switch, the reading-progress rule, the active entry
-   in the on-this-page rail, and the tag filter on /analysis/. */
+   in the on-this-page rail, the tag filter on /analysis/, and a one-shot
+   scroll reveal for blocks below the first screen. */
 
 (function () {
   "use strict";
@@ -28,7 +29,7 @@
       if (night) delete doc.dataset.theme;
       else doc.dataset.theme = "night";
       try {
-        localStorage.setItem("avex-theme", night ? "paper" : "night");
+        localStorage.setItem("3b0xd-theme", night ? "paper" : "night");
       } catch (e) {}
       paintTheme();
     });
@@ -91,19 +92,56 @@
     window.addEventListener("resize", onScroll);
   }
 
+  /* ----------------------------------------------------------- scroll reveal */
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced && "IntersectionObserver" in window) {
+    var targets = Array.prototype.slice.call(
+      document.querySelectorAll(
+        ".record-strip, .contents__head, .trow, .entry, .prow, .erow, .repo, .tgroup, .colophon, .prose h2, .prose h3, .prose pre, .prose table"
+      )
+    );
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry, i) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          el.style.transitionDelay = (i % 4) * 60 + "ms";
+          el.classList.add("is-in");
+          io.unobserve(el);
+          window.setTimeout(function () {
+            el.classList.remove("rv", "is-in");
+            el.style.transitionDelay = "";
+          }, 900);
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }
+    );
+    targets.forEach(function (el) {
+      el.classList.add("rv");
+      io.observe(el);
+    });
+  }
+
   /* --------------------------------------------------------------- filters */
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-tag]"));
   var status = document.getElementById("filter-status");
   if (chips.length) {
     var rows = Array.prototype.slice.call(document.querySelectorAll("#post-list > *"));
     var empty = document.getElementById("filter-empty");
-    var apply = function (tag) {
+    var apply = function (tag, animate) {
       var shown = 0;
       rows.forEach(function (row) {
         var tags = (row.getAttribute("data-tags") || "").split(/\s+/);
         var on = !tag || tags.indexOf(tag) !== -1;
         row.hidden = !on;
-        if (on) shown++;
+        if (on) {
+          shown++;
+          if (animate && !reduced) {
+            row.classList.remove("row-in");
+            void row.offsetWidth;
+            row.classList.add("row-in");
+          }
+        }
       });
       chips.forEach(function (chip) {
         var on = chip.getAttribute("data-tag") === tag;
@@ -115,7 +153,7 @@
     };
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
-        apply(chip.getAttribute("data-tag"));
+        apply(chip.getAttribute("data-tag"), true);
       });
     });
     apply("");

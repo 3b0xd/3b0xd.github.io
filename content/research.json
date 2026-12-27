@@ -2,50 +2,50 @@
   "title": "Research",
   "lede": "Tools, methodology and firmware. Each entry says what it does, what broke, and what I would do differently — the part of a project that usually stays in a private notebook.",
   "desc": "Purple-team tooling, built and tested: offensive web testing, telemetry auditing, detection-rule unit tests, MCP scope auditing, and drone firmware protocol work.",
-  "reposHead": "Repositories — github.com/ave-x",
+  "reposHead": "Repositories — github.com/3b0xd",
   "repos": [
     {
-      "href": "https://github.com/ave-x/llm-gateway",
+      "href": "https://github.com/3b0xd/llm-gateway",
       "name": "llm-gateway",
       "kind": "own"
     },
     {
-      "href": "https://github.com/ave-x/skybridge",
+      "href": "https://github.com/3b0xd/skybridge",
       "name": "skybridge",
       "kind": "own"
     },
     {
-      "href": "https://github.com/ave-x/daymark",
+      "href": "https://github.com/3b0xd/daymark",
       "name": "daymark",
       "kind": "own"
     },
     {
-      "href": "https://github.com/ave-x/GlexN3t",
+      "href": "https://github.com/3b0xd/GlexN3t",
       "name": "GlexN3t",
       "kind": "own"
     },
     {
-      "href": "https://github.com/ave-x/mavwire",
+      "href": "https://github.com/3b0xd/mavwire",
       "name": "mavwire",
       "kind": "own"
     },
     {
-      "href": "https://github.com/ave-x/authz-diff",
+      "href": "https://github.com/3b0xd/authz-diff",
       "name": "authz-diff",
       "kind": "own"
     },
     {
-      "href": "https://github.com/ave-x/loggap",
+      "href": "https://github.com/3b0xd/loggap",
       "name": "loggap",
       "kind": "own"
     },
     {
-      "href": "https://github.com/ave-x/rulegym",
+      "href": "https://github.com/3b0xd/rulegym",
       "name": "rulegym",
       "kind": "own"
     },
     {
-      "href": "https://github.com/ave-x/mcp-scope",
+      "href": "https://github.com/3b0xd/mcp-scope",
       "name": "mcp-scope",
       "kind": "own"
     }
@@ -76,7 +76,7 @@
         "privacy"
       ],
       "link": {
-        "href": "https://github.com/ave-x/llm-gateway",
+        "href": "https://github.com/3b0xd/llm-gateway",
         "label": "repository"
       }
     },
@@ -106,7 +106,7 @@
         "drone"
       ],
       "link": {
-        "href": "https://github.com/ave-x/skybridge",
+        "href": "https://github.com/3b0xd/skybridge",
         "label": "repository"
       }
     },
@@ -187,7 +187,7 @@
         "privacy"
       ],
       "link": {
-        "href": "https://github.com/ave-x/daymark",
+        "href": "https://github.com/3b0xd/daymark",
         "label": "repository"
       }
     },
@@ -217,7 +217,7 @@
         "drone"
       ],
       "link": {
-        "href": "https://github.com/ave-x/mavwire",
+        "href": "https://github.com/3b0xd/mavwire",
         "label": "repository"
       }
     },
@@ -247,7 +247,7 @@
         "methodology"
       ],
       "link": {
-        "href": "https://github.com/ave-x/authz-diff",
+        "href": "https://github.com/3b0xd/authz-diff",
         "label": "repository"
       }
     },
@@ -277,7 +277,7 @@
         "methodology"
       ],
       "link": {
-        "href": "https://github.com/ave-x/loggap",
+        "href": "https://github.com/3b0xd/loggap",
         "label": "repository"
       }
     },
@@ -306,7 +306,7 @@
         "tooling"
       ],
       "link": {
-        "href": "https://github.com/ave-x/rulegym",
+        "href": "https://github.com/3b0xd/rulegym",
         "label": "repository"
       }
     },
@@ -336,7 +336,7 @@
         "detection"
       ],
       "link": {
-        "href": "https://github.com/ave-x/mcp-scope",
+        "href": "https://github.com/3b0xd/mcp-scope",
         "label": "repository"
       }
     }
