@@ -2168,7 +2168,7 @@ body .rv.is-in {
 }
 
 /* ------------------------------------------------------------------ design v2
-   Complete visual pass over v1, same content and grid discipline: a numbered
+   Complete visual pass over v1, same content and grid discipline: a
    masthead that shrinks on scroll, a poster-scale hero, shelf-coloured tags
    (--shelf on .tag / .tgroup), panelled tag index, pill buttons with flat
    offset shadows, numbered prose headings, drop caps, sweep underlines and
@@ -2247,22 +2247,9 @@ body .rv.is-in {
 .brand__sub {
   color: var(--accent-ink);
 }
-.nav {
-  counter-reset: navitem;
-}
 .nav a {
   font-size: 0.72rem;
   letter-spacing: 0.12em;
-}
-.nav a::before {
-  counter-increment: navitem;
-  content: counter(navitem, decimal-leading-zero);
-  margin-right: 0.45em;
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  font-weight: 400;
-  color: var(--accent);
-  vertical-align: super;
 }
 
 /* hero — poster scale, ruled signal line */
@@ -2690,7 +2677,6 @@ body .rv.is-in {
     transform: none !important;
   }
   .trow__title::after,
-  .nav a::before,
   .signature::after {
     display: none;
   }
