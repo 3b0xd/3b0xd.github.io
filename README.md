@@ -129,24 +129,21 @@ Custom domain: drop `CNAME` into `static/` (it is copied through) and change
 
 ## Design notes
 
-- **Surface.** Home opens with the summary — kicker, a bold statement sentence,
-  the supporting line, the where line — then the record as a five-column spec
-  strip and the contents index; the name is not up top at all, it signs the
-  page in the colophon. No clock on the home page. /research/ is a catalogue with a two-column index;
-  /analysis/ and /ctf-writeups/ are editorial lists; entries are reading pages
-  with the table of contents in the right-hand margin. No card grids, no pills,
-  no glass, no glow.
-- **Type.** One monospace family for everything — `Adwaita Mono` (the GNOME
-  system face) with `DejaVu Sans Mono` → `Liberation Mono` → `ui-monospace` →
-  `SF Mono` → `Menlo` → `Consolas` → `monospace` behind it, so on Linux it is
-  Adwaita Mono and on macOS/Windows it degrades to the system monospace. No
-  webfont is fetched: a security blog that phones Google Fonts for its
-  letterforms is a bad look.
-  - two weights only, 400 and 700, because Adwaita Mono ships exactly those
-    (never ask a font for 500/600 unless it has them — the browser fakes it)
-  - hierarchy comes from size, weight, case, colour and rules, not families:
-    bold tight-tracked display, regular body, 9–10px uppercase labels at 0.08em
-  - body measure is 37rem (~64 characters of monospace); articles 0.95rem/1.68
+- **Surface.** Dark-only indie-game UI: ink-violet void (`#08070f`), a faint
+  rhombus lattice, carved bone-white small-caps serif titles, crimson diamond
+  markers and four shelf colours. Home opens with a title-screen hero (a giant
+  faint `3B0XD` inscription behind a diamond-ticked margin), then the record as
+  a five-column spec strip and the contents index; the name signs the page in
+  the colophon. /research/ is a two-column catalogue; /analysis/ and
+  /ctf-writeups/ are editorial lists; entries are reading pages with the table
+  of contents in the right-hand margin. No card grids, no pills, no glass.
+- **Type.** Three local families, no webfonts: `Noto Serif` small-caps for
+  carved display headings, `Adwaita Sans` (→ `Noto Sans`) for body copy, and
+  `Adwaita Mono` (→ `DejaVu Sans Mono` → monospace) for micro labels, tags,
+  counts and code. A security blog that phones Google Fonts for its letterforms
+  is a bad look.
+  - hierarchy comes from family, size, small-caps, colour and rules
+  - body measure is 37rem (~64 characters); articles 0.95rem/1.68
   - headings get `text-wrap: balance`, body copy `text-wrap: pretty`
 - **Mark.** `static/assets/logo-knight.png` (96 px) is the masthead mark and the source of every
   icon: `favicon.svg` (the same PNG embedded as a data URI), `favicon-32.png`,
@@ -159,25 +156,30 @@ Custom domain: drop `CNAME` into `static/` (it is copied through) and change
   moon/sun that swaps with `[data-theme="night"]`. No icon font, no sprite
   request, no third-party anything — eight icons, zero bytes over the wire
   beyond the HTML.
-- **Palette.** One paper, one ink, one vermilion accent. Three shelf colours
-  (vermilion = offense, petrol = defense, ochre = field, graphite = other) used
-  only on the 5px tag squares and the tag-group marks — that is the site claiming
-  its purple-team stance in colour, not decoration.
-- **Two settings.** Paper (default) and night, on the same grid, switched by the
-  masthead toggle, remembered in `localStorage`, and applied before first paint
-  by a two-line inline script so there is no flash. `prefers-reduced-motion` is
-  respected; `scroll-behavior: smooth` is turned off under it.
-- **Motion.** Underline and colour transitions at 160–200ms, a 2px reading
-  progress rule on entry pages, an active marker in the margin toc. Nothing
-  fades in, nothing bounces.
+- **Palette.** Dark only: ink-violet void and cavern panel, bone-white ink, one
+  crimson accent (`#ff5c7c`) and four shelf colours (crimson = offense,
+  cyan = defense, honey = field, crystal = other) used on diamond tag markers,
+  nav indicators and inventory-band rules. Print still forces a light sheet.
+- **Tags.** On content rows, tags sit in a right-hand margin rail separated by
+  a hairline rule. On `/tags/`, the four shelves are horizontal inventory bands
+  with a vertical colour bar and diamond-prefixed tag rows. **`/search/`**
+  replaces Email in the top nav: a server-rendered index of all entries with
+  live word search and multi-tag filtering (email remains in the colophon).
+- **Motion.** `prefers-reduced-motion` is respected; `scroll-behavior: smooth`
+  is turned off under it.
+- **Motion.** Hand-written CSS/JS only: staggered entrance, a drawn hero rule,
+  one-shot IntersectionObserver scroll reveal, ink-wipe underlines and arrow
+  slides on index rows, shelf-bar reveals on tag ledgers, a shrinking masthead,
+  diamond indicator turns on the active nav item, filter row animation and
+  cross-document view transitions. Reduced-motion, no-JS and print stay visible.
 - **Print.** Hand-written print stylesheet: paper goes white, plates, rules,
   rails, progress and nav drop out, tables and code blocks keep their boxes,
   external links print their URL, blocks avoid page breaks.
 - **Accessibility.** Skip link, real landmarks, `aria-current` on nav and toc,
   44px-ish targets, visible `:focus-visible` outlines, `[hidden]` honoured,
   contrast checked for both settings (ink ≈ 14:1, muted ≈ 4.9:1 on paper).
-- **No JavaScript?** Everything still works: the clock shows the timezone name,
-  the filters simply do nothing, the theme is paper. All content is in the HTML.
+- **No JavaScript?** Everything still works: the clock shows the timezone name
+  and the filters simply do nothing. All content is in the HTML.
 
 ## Where the content came from
 

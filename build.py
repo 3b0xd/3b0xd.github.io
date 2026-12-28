@@ -211,12 +211,12 @@ def masthead(active: str) -> str:
         ("analysis", "/analysis/", "Analysis"),
         ("writeups", "/ctf-writeups/", "CTF Writeups"),
         ("others", "/others/", "Other"),
+        ("search", "/search/", "Search"),
     ]
     nav = "".join(
         f'<a href="{href}"' + (' aria-current="page"' if key == active else "") + f">{label}</a>"
         for key, href, label in links
     )
-    mail = f'<a class="nav__mail" href="mailto:{SITE["email"]}">Email</a>'
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="sheet masthead__in">
@@ -225,8 +225,7 @@ def masthead(active: str) -> str:
       <span class="brand__name">{esc(SITE['wordmark']['name'])}</span>
       <span class="brand__sub">{esc(SITE['wordmark']['sub'])}</span>
     </a>
-    <nav class="nav" aria-label="Primary">{nav}{mail}</nav>
-    <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to night setting" title="Night setting">{icon("moon", "i-moon")}{icon("sun", "i-sun")}</button>
+    <nav class="nav" aria-label="Primary">{nav}</nav>
   </div>
 </header>"""
 
@@ -326,14 +325,13 @@ def page(
 <meta name="twitter:title" content="{full_title}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE['url']}/assets/og.png">
-<meta name="theme-color" content="#f5f1e8">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#08070f">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="3b0xd — analysis" href="/feed.xml">
-<script>try{{var t=localStorage.getItem("3b0xd-theme");if(t==="night")document.documentElement.dataset.theme="night"}}catch(e){{}}</script>
 <link rel="stylesheet" href="/assets/site.css?v={v}">
 {ld_block}
 <meta name="generator" content="hand-written html, python3 build.py">
@@ -394,7 +392,7 @@ def build_home() -> str:
   <dl class="record-strip__grid">
     {rows}
   </dl>
-  <p class="record-strip__foot"><span><b class="dot dot--open" aria-hidden="true"></b>{esc(rec['status'])}</span><a href="mailto:{esc(SITE['email'])}">Email</a></p>
+  <p class="record-strip__foot"><span><b class="dot dot--open" aria-hidden="true"></b>{esc(rec['status'])}</span><span class="mono">{esc(HOME['clockCity'])}</span></p>
 </section>
 
 <section class="contents sheet" aria-label="Index">
@@ -822,6 +820,82 @@ def build_tag_page(key: str) -> str:
     )
 
 
+# -------------------------------------------------------------------- search
+
+
+def build_search() -> str:
+    """Tag-driven search: server-rendered index, filtered live by site.js."""
+    entries = []
+    for it in RESEARCH_ITEMS:
+        entries.append((
+            "Research", f"/research/#{esc(it['slug'])}", esc(it["title"]),
+            esc(it["summary"]), it.get("tags", []),
+        ))
+    for p in POSTS:
+        entries.append((
+            "Analysis", f"/analysis/{esc(p['slug'])}/", esc(p["title"]),
+            esc(p["dek"]), p.get("tags", []),
+        ))
+    for s in SHEETS:
+        entries.append((
+            "CTF Writeups", f"/ctf-writeups/{esc(s['slug'])}/", esc(s["title"]),
+            esc(s["dek"]), s.get("tags", []),
+        ))
+
+    rows = ""
+    for kind, href, title, desc, tags in entries:
+        hay = " ".join([kind, title, desc] + [tag_label(t) for t in tags]).lower()
+        row_tags = "".join(
+            f'<a class="tag" data-group="{tag_group(t)}" href="/tags/{esc(t)}/">{esc(tag_label(t))}</a>'
+            for t in tags
+        )
+        rows += f'''<article class="srow" data-tags="{esc(' '.join(tags))}" data-text="{esc(hay)}">
+  <span class="srow__kind">{esc(kind)}</span>
+  <div class="srow__body">
+    <h3 class="srow__title"><a href="{href}">{title}</a></h3>
+    <p class="srow__desc">{desc}</p>
+    <p class="tags">{row_tags}</p>
+  </div>
+</article>'''
+
+    pickers = "".join(
+        f'<button class="chip sfilter" type="button" data-tag="{esc(k)}" aria-pressed="false" '
+        f'data-group="{tag_group(k)}">{esc(tag_label(k))}</button>'
+        for k in ALL_TAGS
+    )
+
+    main = f'''<header class="sheet page-head">
+  <p class="kicker">Index</p>
+  <h1 class="page-title">Search</h1>
+  <p class="page-lede">Filter by word or pick one or more tags to narrow the shelves.</p>
+</header>
+
+<div class="sheet search">
+  <div class="search__bar">
+    <label class="sr-only" for="search-q">Search entries</label>
+    <input id="search-q" class="search__input" type="search" autocomplete="off"
+      placeholder="type a word, e.g. logging, MCP, ESP32"
+      aria-describedby="search-status">
+  </div>
+  <div class="filter search__tags" role="group" aria-label="Filter by tag">
+    <span class="filter__status" id="search-status">{len(entries)} entries</span>
+    {pickers}
+  </div>
+  <div id="search-list" class="search__list">
+{rows}
+  </div>
+  <p id="search-empty" class="search__empty" hidden>No entries match that search. Try clearing a tag or a word.</p>
+</div>'''
+    return page(
+        title=f"Search — {SITE['docTitle']}",
+        desc="Search research, analysis posts and CTF writeups by word or tag.",
+        path="/search/",
+        body_class="page-search",
+        main=main,
+        ld={"@context": "https://schema.org", "@type": "SearchAction", "name": "Search", "url": SITE["url"] + "/search/"},
+    )
+
+
 # ------------------------------------------------------- about, contact, etc
 
 
@@ -1007,8 +1081,8 @@ def build_manifest() -> str:
             "description": SITE["description"],
             "start_url": "/",
             "display": "minimal-ui",
-            "background_color": "#f5f1e8",
-            "theme_color": "#f5f1e8",
+            "background_color": "#08070f",
+            "theme_color": "#08070f",
             "icons": [
                 {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
                 {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -1082,6 +1156,9 @@ def build_all() -> list[tuple[str, str]]:
 
     write("tags/index.html", build_tags())
     pages.append(("/tags/", today))
+
+    write("search/index.html", build_search())
+    pages.append(("/search/", today))
 
     for key in ALL_TAGS:
         write(f"tags/{key}/index.html", build_tag_page(key))

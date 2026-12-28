@@ -1,41 +1,13 @@
 /* 3b0xd — site.js
-   Five small things, no dependencies, nothing that breaks the page if it
-   fails: the paper/night switch, the reading-progress rule, the active entry
-   in the on-this-page rail, the tag filter on /analysis/, and a one-shot
-   scroll reveal for blocks below the first screen. */
+   Four small things, no dependencies, nothing that breaks the page if it
+   fails: the reading-progress rule, the active entry in the on-this-page
+   rail, the tag filter on /analysis/, and a one-shot scroll reveal for
+   blocks below the first screen. */
 
 (function () {
   "use strict";
 
   var doc = document.documentElement;
-
-  /* ------------------------------------------------------ paper <-> night */
-  var button = document.querySelector("[data-theme-toggle]");
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  function paintTheme() {
-    var night = doc.dataset.theme === "night";
-    if (button) {
-      button.setAttribute("aria-label", night ? "Switch to paper setting" : "Switch to night setting");
-      button.setAttribute("title", night ? "Paper setting" : "Night setting");
-    }
-    if (themeMeta) themeMeta.setAttribute("content", night ? "#13110d" : "#f5f1e8");
-  }
-
-  if (button) {
-    paintTheme();
-    button.addEventListener("click", function () {
-      var night = doc.dataset.theme === "night";
-      if (night) delete doc.dataset.theme;
-      else doc.dataset.theme = "night";
-      try {
-        localStorage.setItem("3b0xd-theme", night ? "paper" : "night");
-      } catch (e) {}
-      paintTheme();
-    });
-  } else {
-    paintTheme();
-  }
 
   /* ------------------------------------------------------ reading progress */
   var bar = document.getElementById("progress-bar");
@@ -167,5 +139,54 @@
       });
     });
     apply("");
+  }
+
+  /* ---------------------------------------------------------- tag search */
+  var input = document.getElementById("search-q");
+  var searchList = document.getElementById("search-list");
+  var searchStatus = document.getElementById("search-status");
+  var searchEmpty = document.getElementById("search-empty");
+  var sfilters = Array.prototype.slice.call(document.querySelectorAll(".sfilter[data-tag]"));
+  if (input && searchList) {
+    var srows = Array.prototype.slice.call(searchList.querySelectorAll(".srow"));
+    var selected = [];
+    var runSearch = function (animate) {
+      var q = input.value.trim().toLowerCase();
+      var terms = q ? q.split(/\s+/) : [];
+      var shown = 0;
+      srows.forEach(function (row) {
+        var text = row.getAttribute("data-text") || "";
+        var tags = (row.getAttribute("data-tags") || "").split(/\s+/);
+        var hit = terms.every(function (t) { return text.indexOf(t) !== -1; }) &&
+          selected.every(function (t) { return tags.indexOf(t) !== -1; });
+        row.hidden = !hit;
+        if (hit) {
+          shown++;
+          if (animate && !reduced) {
+            row.classList.remove("row-in");
+            void row.offsetWidth;
+            row.classList.add("row-in");
+          }
+        }
+      });
+      sfilters.forEach(function (b) {
+        var on = selected.indexOf(b.getAttribute("data-tag")) !== -1;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (searchStatus) searchStatus.textContent = shown + (shown === 1 ? " entry" : " entries");
+      if (searchEmpty) searchEmpty.hidden = shown > 0;
+    };
+    input.addEventListener("input", function () { runSearch(false); });
+    sfilters.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var tag = b.getAttribute("data-tag");
+        var at = selected.indexOf(tag);
+        if (at === -1) selected.push(tag);
+        else selected.splice(at, 1);
+        runSearch(true);
+      });
+    });
+    runSearch(false);
   }
 })();
